@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Airbnb & Short-Term Rental ROI Calculator (2027) | Smart Calculators Hub</title>
+  <meta name="description" content="Calculate Airbnb annual revenue, RevPAR, cleaning turnover costs, net operating profit, and Cash-on-Cash ROI instantly.">
+  <link rel="canonical" href="https://aligah94.github.io/smart-calculators/airbnb-roi-calculator.html">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Airbnb & Short-Term Rental ROI Calculator (2027)", "description": "Calculate Airbnb annual revenue, RevPAR, cleaning turnover costs, net operating profit, and Cash-on-Cash ROI instantly.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">Smart<span>Calculators</span></a>
+      <nav class="nav"><a href="./">All 8 Free Calculators</a><a href="https://hagali.gumroad.com" target="_blank" rel="noopener">Excel Templates</a></nav>
+    </header>
+    <div class="hero">
+      <span class="tag">Real Estate &bull; Free Instant Tool</span>
+      <h1>Airbnb & Short-Term Rental ROI Calculator (2027)</h1>
+      <p>Calculate Airbnb annual revenue, RevPAR, cleaning turnover costs, net operating profit, and Cash-on-Cash ROI instantly.</p>
+    </div>
+    <div class="calc-layout">
+      <div class="panel">
+        <div class="field"><label for="adr">Average Daily Rate ($)</label><input id="adr" type="number" step="10" value="210"></div><div class="field"><label for="occ">Occupancy Rate (%)</label><input id="occ" type="number" step="1" value="72"></div><div class="field"><label for="fixed">Monthly Fixed Costs (Rent/Mortgage + Utilities $)</label><input id="fixed" type="number" step="50" value="2775"></div><div class="field"><label for="clean">Cleaning Cost per Stay ($)</label><input id="clean" type="number" step="5" value="110"></div><div class="field"><label for="stay">Avg Stay Length (Nights)</label><input id="stay" type="number" step="0.2" value="3.2"></div><div class="field"><label for="capex">Startup Furnishing & Setup Cost ($)</label><input id="capex" type="number" step="250" value="11400"></div>
+      </div>
+      <div class="panel">
+        <div id="results" class="kpi-grid"></div>
+        <div class="cta">
+          <div>
+            <h3>Want the Full Automated Spreadsheet?</h3>
+            <p>Download <strong>Airbnb & STR Profit Calculator (5-Tab Excel & Sheets)</strong> — works in Excel &amp; Google Sheets, zero macros, instant .xlsx.</p>
+          </div>
+          <a class="btn" href="https://hagali.gumroad.com/l/airbnb-str-profit-calculator-2027" target="_blank" rel="noopener">Get Full Kit ($19) &rarr;</a>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <span>100% browser-based &bull; Zero sign-up &bull; No data leaves your device.</span>
+      <a href="./">&larr; Back to All Calculators</a>
+    </footer>
+  </div>
+  <script>
+    const KEYS = ["adr", "occ", "fixed", "clean", "stay", "capex"];
+    const fmt$ = (n) => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', {maximumFractionDigits: 0});
+    function compute(v) {
+      
+        const nights = 365 * (v.occ / 100);
+        const gross = nights * v.adr;
+        const turnovers = v.stay > 0 ? nights / v.stay : 0;
+        const hostFee = gross * 0.03;
+        const cleaning = turnovers * v.clean;
+        const annualFixed = v.fixed * 12;
+        const net = gross - hostFee - cleaning - annualFixed;
+        const revpar = gross / 365;
+        const coc = v.capex > 0 ? (net / v.capex) * 100 : 0;
+        const payback = net > 0 ? (v.capex / (net / 12)) : 0;
+        return [
+          ["Annual Gross Revenue", fmt$(gross), "good"],
+          ["Annual Net Profit", fmt$(net), net >= 0 ? "good" : "bad"],
+          ["RevPAR (Per Night)", fmt$(revpar), "neutral"],
+          ["Cash-on-Cash ROI", coc.toFixed(1) + "%", coc >= 15 ? "good" : "neutral"],
+          ["Est. Turnovers / Year", Math.round(turnovers) + " stays", "neutral"],
+          ["Payback Period", net > 0 ? payback.toFixed(1) + " months" : "N/A", "neutral"]
+        ];
+        
+    }
+    function render() {
+      const v = {};
+      KEYS.forEach(k => { v[k] = parseFloat(document.getElementById(k).value) || 0; });
+      const rows = compute(v);
+      document.getElementById('results').innerHTML = rows.map(([lbl, val, cls]) =>
+        `<div class="kpi"><div class="lbl">${lbl}</div><div class="val ${cls}">${val}</div></div>`
+      ).join('');
+    }
+    KEYS.forEach(k => document.getElementById(k).addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Renovation Budget & 15% Contingency Estimator | Smart Calculators Hub</title>
+  <meta name="description" content="Estimate your total kitchen, bath, or whole-home remodel budget including a 15% contingency reserve and cost per sq ft.">
+  <link rel="canonical" href="https://aligah94.github.io/smart-calculators/home-remodel-budget-calculator.html">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Home Renovation Budget & 15% Contingency Estimator", "description": "Estimate your total kitchen, bath, or whole-home remodel budget including a 15% contingency reserve and cost per sq ft.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">Smart<span>Calculators</span></a>
+      <nav class="nav"><a href="./">All 8 Free Calculators</a><a href="https://hagali.gumroad.com" target="_blank" rel="noopener">Excel Templates</a></nav>
+    </header>
+    <div class="hero">
+      <span class="tag">Home & Lifestyle &bull; Free Instant Tool</span>
+      <h1>Home Renovation Budget & 15% Contingency Estimator</h1>
+      <p>Estimate your total kitchen, bath, or whole-home remodel budget including a 15% contingency reserve and cost per sq ft.</p>
+    </div>
+    <div class="calc-layout">
+      <div class="panel">
+        <div class="field"><label for="labor">Contractor & Labor Estimates ($)</label><input id="labor" type="number" step="1000" value="24000"></div><div class="field"><label for="mat">Materials, Cabinets & Finishes ($)</label><input id="mat" type="number" step="1000" value="18000"></div><div class="field"><label for="permits">Permits, Design & Dumpster ($)</label><input id="permits" type="number" step="250" value="3500"></div><div class="field"><label for="cont">Contingency Buffer (%)</label><input id="cont" type="number" step="1" value="15"></div><div class="field"><label for="sqft">Remodeled Area (Sq Ft)</label><input id="sqft" type="number" step="50" value="650"></div>
+      </div>
+      <div class="panel">
+        <div id="results" class="kpi-grid"></div>
+        <div class="cta">
+          <div>
+            <h3>Want the Full Automated Spreadsheet?</h3>
+            <p>Download <strong>Home Renovation & Remodel Budget Tracker (5-Tab Excel)</strong> — works in Excel &amp; Google Sheets, zero macros, instant .xlsx.</p>
+          </div>
+          <a class="btn" href="https://hagali.gumroad.com/l/home-renovation-remodel-budget-tracker-2027" target="_blank" rel="noopener">Get Full Kit ($16) &rarr;</a>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <span>100% browser-based &bull; Zero sign-up &bull; No data leaves your device.</span>
+      <a href="./">&larr; Back to All Calculators</a>
+    </footer>
+  </div>
+  <script>
+    const KEYS = ["labor", "mat", "permits", "cont", "sqft"];
+    const fmt$ = (n) => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', {maximumFractionDigits: 0});
+    function compute(v) {
+      
+        const base = v.labor + v.mat + v.permits;
+        const reserve = base * (v.cont / 100);
+        const total = base + reserve;
+        const psf = v.sqft > 0 ? total / v.sqft : 0;
+        return [
+          ["Base Remodel Estimate", fmt$(base), "neutral"],
+          ["Contingency Reserve (" + v.cont + "%)", fmt$(reserve), "bad"],
+          ["Total Funded Budget Needed", fmt$(total), "good"],
+          ["Cost per Sq Ft", fmt$(psf) + " / sq ft", "neutral"],
+          ["Labor Share of Base", (base > 0 ? (v.labor / base) * 100 : 0).toFixed(1) + "%", "neutral"],
+          ["Materials Share of Base", (base > 0 ? (v.mat / base) * 100 : 0).toFixed(1) + "%", "neutral"]
+        ];
+        
+    }
+    function render() {
+      const v = {};
+      KEYS.forEach(k => { v[k] = parseFloat(document.getElementById(k).value) || 0; });
+      const rows = compute(v);
+      document.getElementById('results').innerHTML = rows.map(([lbl, val, cls]) =>
+        `<div class="kpi"><div class="lbl">${lbl}</div><div class="val ${cls}">${val}</div></div>`
+      ).join('');
+    }
+    KEYS.forEach(k => document.getElementById(k).addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>

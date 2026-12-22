@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Debt Payoff & Extra Payment Savings Calculator | Smart Calculators Hub</title>
+  <meta name="description" content="See how fast extra monthly payments wipe out credit card or loan debt and how much interest you save.">
+  <link rel="canonical" href="https://aligah94.github.io/smart-calculators/debt-payoff-calculator.html">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Debt Payoff & Extra Payment Savings Calculator", "description": "See how fast extra monthly payments wipe out credit card or loan debt and how much interest you save.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">Smart<span>Calculators</span></a>
+      <nav class="nav"><a href="./">All 8 Free Calculators</a><a href="https://hagali.gumroad.com" target="_blank" rel="noopener">Excel Templates</a></nav>
+    </header>
+    <div class="hero">
+      <span class="tag">Personal Finance &bull; Free Instant Tool</span>
+      <h1>Debt Payoff & Extra Payment Savings Calculator</h1>
+      <p>See how fast extra monthly payments wipe out credit card or loan debt and how much interest you save.</p>
+    </div>
+    <div class="calc-layout">
+      <div class="panel">
+        <div class="field"><label for="bal">Total Debt Balance ($)</label><input id="bal" type="number" step="500" value="18500"></div><div class="field"><label for="apr">Average Interest Rate (APR %)</label><input id="apr" type="number" step="0.5" value="19.5"></div><div class="field"><label for="pmt">Current Monthly Payment ($)</label><input id="pmt" type="number" step="25" value="550"></div><div class="field"><label for="extra">Extra Monthly Payment ($)</label><input id="extra" type="number" step="25" value="250"></div>
+      </div>
+      <div class="panel">
+        <div id="results" class="kpi-grid"></div>
+        <div class="cta">
+          <div>
+            <h3>Want the Full Automated Spreadsheet?</h3>
+            <p>Download <strong>Net Worth & Debt Snowball vs Avalanche OS (Excel & Sheets)</strong> — works in Excel &amp; Google Sheets, zero macros, instant .xlsx.</p>
+          </div>
+          <a class="btn" href="https://hagali.gumroad.com/l/net-worth-debt-snowball-os-2027" target="_blank" rel="noopener">Get Full Kit ($14) &rarr;</a>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <span>100% browser-based &bull; Zero sign-up &bull; No data leaves your device.</span>
+      <a href="./">&larr; Back to All Calculators</a>
+    </footer>
+  </div>
+  <script>
+    const KEYS = ["bal", "apr", "pmt", "extra"];
+    const fmt$ = (n) => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', {maximumFractionDigits: 0});
+    function compute(v) {
+      
+        function sim(bal, apr, pmt) {
+          let r = (apr / 100) / 12, m = 0, totInt = 0, b = bal;
+          if (pmt <= b * r) return { m: 999, totInt: 0 };
+          while (b > 0.01 && m < 600) {
+            let intr = b * r;
+            totInt += intr;
+            b = b + intr - pmt;
+            m++;
+          }
+          return { m, totInt };
+        }
+        const base = sim(v.bal, v.apr, v.pmt);
+        const fast = sim(v.bal, v.apr, v.pmt + v.extra);
+        const saved = Math.max(0, base.totInt - fast.totInt);
+        const monthsSaved = Math.max(0, base.m - fast.m);
+        return [
+          ["New Payoff Timeline", fast.m < 600 ? fast.m + " months" : "Increase payment", "good"],
+          ["Months Saved", monthsSaved + " months faster", "good"],
+          ["Interest Saved", fmt$(saved), "good"],
+          ["Total Interest (Accelerated)", fmt$(fast.totInt), "neutral"],
+          ["Old Payoff Timeline", base.m < 600 ? base.m + " months" : "Never", "bad"],
+          ["Total Monthly Commitment", fmt$(v.pmt + v.extra), "neutral"]
+        ];
+        
+    }
+    function render() {
+      const v = {};
+      KEYS.forEach(k => { v[k] = parseFloat(document.getElementById(k).value) || 0; });
+      const rows = compute(v);
+      document.getElementById('results').innerHTML = rows.map(([lbl, val, cls]) =>
+        `<div class="kpi"><div class="lbl">${lbl}</div><div class="val ${cls}">${val}</div></div>`
+      ).join('');
+    }
+    KEYS.forEach(k => document.getElementById(k).addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>

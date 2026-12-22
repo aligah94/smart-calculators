@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aligah94.github.io/smart-calculators/sitemap.xml
