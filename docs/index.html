@@ -3,28 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Smart Calculators Hub — Free Finance, Real Estate &amp; SaaS Calculators (2027)</title>
-  <meta name="description" content="Free instant browser calculators for Airbnb ROI, SaaS runway, freelancer tax reserves, rental cash flow, e-commerce ROAS, debt payoff, dividends, and home remodels.">
+  <title>SmartCalculators — Precision Financial &amp; Business Models</title>
+  <meta name="description" content="Editorial-grade, zero-sign-up browser calculators for Airbnb ROI, SaaS runway, freelancer tax reserves, rental cash flow, e-commerce ROAS, debt payoff, dividends, and home remodels.">
   <link rel="canonical" href="https://aligah94.github.io/smart-calculators/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="./">Smart<span>Calculators</span></a>
-      <nav class="nav"><a href="https://hagali.gumroad.com" target="_blank" rel="noopener">Full Excel &amp; Sheets Kits &rarr;</a></nav>
-    </header>
-    <div class="hero">
-      <h1>Free Instant Finance &amp; Business Calculators</h1>
-      <p>Zero sign-up. Zero trackers. Instant answers in your browser — with optional full 5-tab Excel &amp; Google Sheets kits.</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./"><span class="brand-mark">S</span>SmartCalculators</a>
+      <nav class="nav-links">
+        <a href="#directory">All 8 Models</a>
+        <a class="nav-cta" href="https://hagali.gumroad.com" target="_blank" rel="noopener">Excel Templates</a>
+      </nav>
     </div>
-    <div class="grid">
-      <a class="card" href="airbnb-roi-calculator.html"><div><span class="tag">Real Estate</span><h2>Airbnb & STR ROI</h2><p>Calculate Airbnb annual revenue, RevPAR, cleaning turnover costs, net operating profit, and Cash-on-Cash ROI instantly.</p></div><span class="open">Open Calculator &rarr;</span></a><a class="card" href="saas-runway-calculator.html"><div><span class="tag">Startups</span><h2>SaaS Runway & Burn</h2><p>Model SaaS net burn, cash runway in months, ARR, LTV:CAC ratio, and CAC payback period in real time.</p></div><span class="open">Open Calculator &rarr;</span></a><a class="card" href="freelancer-tax-calculator.html"><div><span class="tag">Freelance</span><h2>Freelancer Tax Reserve</h2><p>Calculate exact freelancer net profit, quarterly tax reserve, emergency buffer, and safe take-home owner pay.</p></div><span class="open">Open Calculator &rarr;</span></a><a class="card" href="rental-property-roi-calculator.html"><div><span class="tag">Real Estate</span><h2>Rental Property ROI</h2><p>Analyze any buy-and-hold rental property: monthly cash flow, NOI, Cap Rate, and Cash-on-Cash return.</p></div><span class="open">Open Calculator &rarr;</span></a><a class="card" href="ecommerce-roas-calculator.html"><div><span class="tag">E-Commerce</span><h2>E-Commerce ROAS</h2><p>Calculate exact Shopify/DTC contribution margin, break-even ROAS, break-even CPA, and monthly ad profit.</p></div><span class="open">Open Calculator &rarr;</span></a><a class="card" href="debt-payoff-calculator.html"><div><span class="tag">Personal Finance</span><h2>Debt Payoff Speed</h2><p>See how fast extra monthly payments wipe out credit card or loan debt and how much interest you save.</p></div><span class="open">Open Calculator &rarr;</span></a><a class="card" href="dividend-income-calculator.html"><div><span class="tag">Investing</span><h2>Dividend Snowball</h2><p>Project your passive monthly dividend income and 10-year DRIP portfolio value with annual dividend growth.</p></div><span class="open">Open Calculator &rarr;</span></a><a class="card" href="home-remodel-budget-calculator.html"><div><span class="tag">Home & Lifestyle</span><h2>Home Remodel Budget</h2><p>Estimate your total kitchen, bath, or whole-home remodel budget including a 15% contingency reserve and cost per sq ft.</p></div><span class="open">Open Calculator &rarr;</span></a>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Precision Financial Instruments</div>
+      <h1>Clear numbers before you commit capital.</h1>
+      <p>Interactive underwriting, cash-flow, and unit-economics models that run privately in your browser. Adjust any assumption below for immediate answers.</p>
+    </section>
+
+    <div class="switcher-wrap" role="tablist" aria-label="Select calculator">
+      <div class="switcher"><button class="tab-btn active" data-slug="airbnb-roi-calculator" type="button">Airbnb & STR</button><button class="tab-btn" data-slug="saas-runway-calculator" type="button">SaaS Runway</button><button class="tab-btn" data-slug="freelancer-tax-calculator" type="button">Freelancer Tax</button><button class="tab-btn" data-slug="rental-property-roi-calculator" type="button">Rental ROI</button><button class="tab-btn" data-slug="ecommerce-roas-calculator" type="button">E-Com ROAS</button><button class="tab-btn" data-slug="debt-payoff-calculator" type="button">Debt Payoff</button><button class="tab-btn" data-slug="dividend-income-calculator" type="button">Dividends</button><button class="tab-btn" data-slug="home-remodel-budget-calculator" type="button">Home Remodel</button></div>
     </div>
-    <footer>
-      <span>&copy; 2027 Smart Calculators Hub &bull; 100% Static &bull; Zero External Trackers</span>
-      <a href="https://hagali.gumroad.com" target="_blank" rel="noopener">Browse All Templates</a>
-    </footer>
-  </div>
+
+    <section class="workbench" aria-live="polite">
+      <div class="panel">
+        <div class="panel-head">
+          <span id="active-title" class="panel-title">Airbnb &amp; Short-Term Rental ROI</span>
+          <button id="reset-inputs" class="reset-btn" type="button">Reset defaults</button>
+        </div>
+        <div id="calc-inputs"></div>
+      </div>
+      <div class="panel" id="calc-results"></div>
+    </section>
+
+    <section id="directory">
+      <div class="section-head">
+        <h2>Standalone Calculator Pages</h2>
+        <span>8 models &bull; Direct bookmarkable links</span>
+      </div>
+      <div class="dir-grid"><a class="dir-card" href="airbnb-roi-calculator.html"><div><div class="dir-cat">Real Estate</div><h3>Airbnb & Short-Term Rental ROI Calculator</h3><p>Estimate annual booking revenue, turnover cleaning drag, RevPAR, and Cash-on-Cash return before signing a lease or purchase.</p></div><span class="dir-go">Open full page &rarr;</span></a><a class="dir-card" href="saas-runway-calculator.html"><div><div class="dir-cat">Startups</div><h3>SaaS Runway, Net Burn & LTV:CAC Calculator</h3><p>Model monthly net burn, remaining cash runway, annualized recurring revenue, and CAC payback period with clean unit economics.</p></div><span class="dir-go">Open full page &rarr;</span></a><a class="dir-card" href="freelancer-tax-calculator.html"><div><div class="dir-cat">Freelance</div><h3>Freelancer Quarterly Tax Reserve & Owner Pay Calculator</h3><p>Split gross freelance revenue into deductible expenses, quarterly tax reserves, emergency buffers, and safe monthly owner pay.</p></div><span class="dir-go">Open full page &rarr;</span></a><a class="dir-card" href="rental-property-roi-calculator.html"><div><div class="dir-cat">Real Estate</div><h3>Rental Property Cash Flow, Cap Rate & ROI Calculator</h3><p>Stress-test residential rental deals with net operating income, Cap Rate, 1% rule screening, and Cash-on-Cash yield.</p></div><span class="dir-go">Open full page &rarr;</span></a><a class="dir-card" href="ecommerce-roas-calculator.html"><div><div class="dir-cat">E-Commerce</div><h3>E-Commerce Profit Margin & Break-Even ROAS Calculator</h3><p>Calculate true contribution margin per order, break-even ROAS, maximum allowable CPA, and net monthly profit after ad spend.</p></div><span class="dir-go">Open full page &rarr;</span></a><a class="dir-card" href="debt-payoff-calculator.html"><div><div class="dir-cat">Personal Finance</div><h3>Debt Payoff & Extra Payment Interest Savings Calculator</h3><p>Measure how extra monthly principal payments compress your debt-free timeline and eliminate compounding APR interest.</p></div><span class="dir-go">Open full page &rarr;</span></a><a class="dir-card" href="dividend-income-calculator.html"><div><div class="dir-cat">Investing</div><h3>Dividend Snowball & DRIP Compounding Calculator</h3><p>Forecast 10-year portfolio value, reinvested dividend compounding (DRIP), monthly passive income, and effective Yield on Cost.</p></div><span class="dir-go">Open full page &rarr;</span></a><a class="dir-card" href="home-remodel-budget-calculator.html"><div><div class="dir-cat">Home & Planning</div><h3>Home Renovation Budget & 15% Contingency Estimator</h3><p>Calculate total remodel funding needs across labor, materials, permits, contingency reserve, and installed cost per square foot.</p></div><span class="dir-go">Open full page &rarr;</span></a></div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>&copy; 2027 SmartCalculators &bull; Private browser execution &bull; Zero trackers.</span>
+    <a href="https://hagali.gumroad.com" target="_blank" rel="noopener">Full Excel &amp; Google Sheets Library &rarr;</a>
+  </footer>
+
+  <script src="engine.js"></script>
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    function selectTool(slug) {
+      buttons.forEach(b => b.classList.toggle('active', b.dataset.slug === slug));
+      document.getElementById('active-title').textContent = TOOLS[slug].title;
+      mountCalculator(slug);
+    }
+    buttons.forEach(b => b.addEventListener('click', () => selectTool(b.dataset.slug)));
+    selectTool('airbnb-roi-calculator');
+  </script>
 </body>
 </html>

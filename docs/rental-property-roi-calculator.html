@@ -3,73 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rental Property Cash Flow, Cap Rate & ROI Calculator | Smart Calculators Hub</title>
-  <meta name="description" content="Analyze any buy-and-hold rental property: monthly cash flow, NOI, Cap Rate, and Cash-on-Cash return.">
+  <title>Rental Property Cash Flow, Cap Rate & ROI Calculator — SmartCalculators</title>
+  <meta name="description" content="Stress-test residential rental deals with net operating income, Cap Rate, 1% rule screening, and Cash-on-Cash yield.">
   <link rel="canonical" href="https://aligah94.github.io/smart-calculators/rental-property-roi-calculator.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rental Property Cash Flow, Cap Rate & ROI Calculator", "description": "Analyze any buy-and-hold rental property: monthly cash flow, NOI, Cap Rate, and Cash-on-Cash return.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rental Property Cash Flow, Cap Rate & ROI Calculator", "description": "Stress-test residential rental deals with net operating income, Cap Rate, 1% rule screening, and Cash-on-Cash yield.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="./">Smart<span>Calculators</span></a>
-      <nav class="nav"><a href="./">All 8 Free Calculators</a><a href="https://hagali.gumroad.com" target="_blank" rel="noopener">Excel Templates</a></nav>
-    </header>
-    <div class="hero">
-      <span class="tag">Real Estate &bull; Free Instant Tool</span>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./"><span class="brand-mark">S</span>SmartCalculators</a>
+      <nav class="nav-links">
+        <a href="./">All Calculators</a>
+        <a class="nav-cta" href="https://hagali.gumroad.com" target="_blank" rel="noopener">Excel Templates</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Long-Term Buy & Hold Underwriting</div>
       <h1>Rental Property Cash Flow, Cap Rate & ROI Calculator</h1>
-      <p>Analyze any buy-and-hold rental property: monthly cash flow, NOI, Cap Rate, and Cash-on-Cash return.</p>
-    </div>
-    <div class="calc-layout">
+      <p>Stress-test residential rental deals with net operating income, Cap Rate, 1% rule screening, and Cash-on-Cash yield.</p>
+    </section>
+
+    <section class="workbench">
       <div class="panel">
-        <div class="field"><label for="price">Purchase Price ($)</label><input id="price" type="number" step="5000" value="320000"></div><div class="field"><label for="down">Down Payment + Closing Costs ($)</label><input id="down" type="number" step="2000" value="74000"></div><div class="field"><label for="rent">Monthly Gross Rent ($)</label><input id="rent" type="number" step="100" value="2800"></div><div class="field"><label for="mortgage">Monthly Mortgage P&I ($)</label><input id="mortgage" type="number" step="50" value="1520"></div><div class="field"><label for="opex">Monthly Tax, Insurance, Maint & Vacancy ($)</label><input id="opex" type="number" step="25" value="680"></div>
-      </div>
-      <div class="panel">
-        <div id="results" class="kpi-grid"></div>
-        <div class="cta">
-          <div>
-            <h3>Want the Full Automated Spreadsheet?</h3>
-            <p>Download <strong>Rental Property ROI & 10-Yr Equity Analyzer (Excel & Sheets)</strong> — works in Excel &amp; Google Sheets, zero macros, instant .xlsx.</p>
-          </div>
-          <a class="btn" href="https://hagali.gumroad.com/l/rental-property-roi-analyzer-2027" target="_blank" rel="noopener">Get Full Kit ($19) &rarr;</a>
+        <div class="panel-head">
+          <span class="panel-title">Assumptions</span>
+          <button id="reset-inputs" class="reset-btn" type="button">Reset defaults</button>
         </div>
+        <div id="calc-inputs"></div>
       </div>
-    </div>
-    <footer>
-      <span>100% browser-based &bull; Zero sign-up &bull; No data leaves your device.</span>
-      <a href="./">&larr; Back to All Calculators</a>
-    </footer>
-  </div>
-  <script>
-    const KEYS = ["price", "down", "rent", "mortgage", "opex"];
-    const fmt$ = (n) => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', {maximumFractionDigits: 0});
-    function compute(v) {
-      
-        const noi = (v.rent - v.opex) * 12;
-        const monthlyCF = v.rent - v.opex - v.mortgage;
-        const annualCF = monthlyCF * 12;
-        const capRate = v.price > 0 ? (noi / v.price) * 100 : 0;
-        const coc = v.down > 0 ? (annualCF / v.down) * 100 : 0;
-        return [
-          ["Monthly Cash Flow", fmt$(monthlyCF), monthlyCF >= 0 ? "good" : "bad"],
-          ["Annual Cash Flow", fmt$(annualCF), annualCF >= 0 ? "good" : "bad"],
-          ["Annual NOI", fmt$(noi), "neutral"],
-          ["Cap Rate", capRate.toFixed(2) + "%", capRate >= 6 ? "good" : "neutral"],
-          ["Cash-on-Cash ROI", coc.toFixed(2) + "%", coc >= 8 ? "good" : "neutral"],
-          ["1% Rule Ratio", (v.price > 0 ? (v.rent / v.price) * 100 : 0).toFixed(2) + "%", "neutral"]
-        ];
-        
-    }
-    function render() {
-      const v = {};
-      KEYS.forEach(k => { v[k] = parseFloat(document.getElementById(k).value) || 0; });
-      const rows = compute(v);
-      document.getElementById('results').innerHTML = rows.map(([lbl, val, cls]) =>
-        `<div class="kpi"><div class="lbl">${lbl}</div><div class="val ${cls}">${val}</div></div>`
-      ).join('');
-    }
-    KEYS.forEach(k => document.getElementById(k).addEventListener('input', render));
-    render();
-  </script>
+      <div class="panel" id="calc-results"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>More Financial Models</h2>
+        <span>Zero sign-up · Browser-native</span>
+      </div>
+      <div class="dir-grid"><a class="dir-card" href="airbnb-roi-calculator.html"><div><div class="dir-cat">Real Estate</div><h3>Airbnb & STR</h3><p>Estimate annual booking revenue, turnover cleaning drag, RevPAR, and Cash-on-Cash return before signing a lease or purchase.</p></div><span class="dir-go">Open model &rarr;</span></a><a class="dir-card" href="saas-runway-calculator.html"><div><div class="dir-cat">Startups</div><h3>SaaS Runway</h3><p>Model monthly net burn, remaining cash runway, annualized recurring revenue, and CAC payback period with clean unit economics.</p></div><span class="dir-go">Open model &rarr;</span></a><a class="dir-card" href="freelancer-tax-calculator.html"><div><div class="dir-cat">Freelance</div><h3>Freelancer Tax</h3><p>Split gross freelance revenue into deductible expenses, quarterly tax reserves, emergency buffers, and safe monthly owner pay.</p></div><span class="dir-go">Open model &rarr;</span></a><a class="dir-card" href="ecommerce-roas-calculator.html"><div><div class="dir-cat">E-Commerce</div><h3>E-Com ROAS</h3><p>Calculate true contribution margin per order, break-even ROAS, maximum allowable CPA, and net monthly profit after ad spend.</p></div><span class="dir-go">Open model &rarr;</span></a></div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>&copy; 2027 SmartCalculators &bull; 100% browser-based, zero tracking.</span>
+    <a href="./">&larr; All 8 Calculators</a>
+  </footer>
+
+  <script src="engine.js"></script>
+  <script>mountCalculator("rental-property-roi-calculator");</script>
 </body>
 </html>

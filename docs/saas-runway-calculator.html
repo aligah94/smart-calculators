@@ -3,74 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SaaS Startup MRR, Burn Rate & Runway Calculator | Smart Calculators Hub</title>
-  <meta name="description" content="Model SaaS net burn, cash runway in months, ARR, LTV:CAC ratio, and CAC payback period in real time.">
+  <title>SaaS Runway, Net Burn & LTV:CAC Calculator — SmartCalculators</title>
+  <meta name="description" content="Model monthly net burn, remaining cash runway, annualized recurring revenue, and CAC payback period with clean unit economics.">
   <link rel="canonical" href="https://aligah94.github.io/smart-calculators/saas-runway-calculator.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SaaS Startup MRR, Burn Rate & Runway Calculator", "description": "Model SaaS net burn, cash runway in months, ARR, LTV:CAC ratio, and CAC payback period in real time.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SaaS Runway, Net Burn & LTV:CAC Calculator", "description": "Model monthly net burn, remaining cash runway, annualized recurring revenue, and CAC payback period with clean unit economics.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="./">Smart<span>Calculators</span></a>
-      <nav class="nav"><a href="./">All 8 Free Calculators</a><a href="https://hagali.gumroad.com" target="_blank" rel="noopener">Excel Templates</a></nav>
-    </header>
-    <div class="hero">
-      <span class="tag">Startups &bull; Free Instant Tool</span>
-      <h1>SaaS Startup MRR, Burn Rate & Runway Calculator</h1>
-      <p>Model SaaS net burn, cash runway in months, ARR, LTV:CAC ratio, and CAC payback period in real time.</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./"><span class="brand-mark">S</span>SmartCalculators</a>
+      <nav class="nav-links">
+        <a href="./">All Calculators</a>
+        <a class="nav-cta" href="https://hagali.gumroad.com" target="_blank" rel="noopener">Excel Templates</a>
+      </nav>
     </div>
-    <div class="calc-layout">
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Startup Treasury & Unit Economics</div>
+      <h1>SaaS Runway, Net Burn & LTV:CAC Calculator</h1>
+      <p>Model monthly net burn, remaining cash runway, annualized recurring revenue, and CAC payback period with clean unit economics.</p>
+    </section>
+
+    <section class="workbench">
       <div class="panel">
-        <div class="field"><label for="cash">Cash in Bank ($)</label><input id="cash" type="number" step="10000" value="350000"></div><div class="field"><label for="mrr">Current Monthly Recurring Revenue ($)</label><input id="mrr" type="number" step="1000" value="18000"></div><div class="field"><label for="burn">Monthly Gross Operating Burn ($)</label><input id="burn" type="number" step="1000" value="42000"></div><div class="field"><label for="arpu">Average Revenue Per User ($/mo)</label><input id="arpu" type="number" step="5" value="99"></div><div class="field"><label for="churn">Monthly Logo Churn (%)</label><input id="churn" type="number" step="0.5" value="3.5"></div><div class="field"><label for="cac">Customer Acquisition Cost (CAC $)</label><input id="cac" type="number" step="25" value="450"></div>
-      </div>
-      <div class="panel">
-        <div id="results" class="kpi-grid"></div>
-        <div class="cta">
-          <div>
-            <h3>Want the Full Automated Spreadsheet?</h3>
-            <p>Download <strong>SaaS Startup MRR & 36-Mo Runway Model (Excel & Sheets)</strong> — works in Excel &amp; Google Sheets, zero macros, instant .xlsx.</p>
-          </div>
-          <a class="btn" href="https://hagali.gumroad.com/l/saas-startup-mrr-runway-model-2027" target="_blank" rel="noopener">Get Full Kit ($24) &rarr;</a>
+        <div class="panel-head">
+          <span class="panel-title">Assumptions</span>
+          <button id="reset-inputs" class="reset-btn" type="button">Reset defaults</button>
         </div>
+        <div id="calc-inputs"></div>
       </div>
-    </div>
-    <footer>
-      <span>100% browser-based &bull; Zero sign-up &bull; No data leaves your device.</span>
-      <a href="./">&larr; Back to All Calculators</a>
-    </footer>
-  </div>
-  <script>
-    const KEYS = ["cash", "mrr", "burn", "arpu", "churn", "cac"];
-    const fmt$ = (n) => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', {maximumFractionDigits: 0});
-    function compute(v) {
-      
-        const netBurn = v.burn - v.mrr;
-        const runway = netBurn > 0 ? v.cash / netBurn : 999;
-        const arr = v.mrr * 12;
-        const ltv = v.churn > 0 ? (v.arpu * 0.8) / (v.churn / 100) : 0;
-        const ltvCac = v.cac > 0 ? ltv / v.cac : 0;
-        const payback = v.arpu > 0 ? v.cac / (v.arpu * 0.8) : 0;
-        return [
-          ["Monthly Net Burn", netBurn > 0 ? fmt$(netBurn) : "Cashflow Positive!", netBurn <= 0 ? "good" : "bad"],
-          ["Cash Runway", netBurn > 0 ? runway.toFixed(1) + " months" : "Infinite", runway >= 12 ? "good" : "bad"],
-          ["Annualized ARR", fmt$(arr), "good"],
-          ["Estimated LTV (80% GM)", fmt$(ltv), "neutral"],
-          ["LTV : CAC Ratio", ltvCac.toFixed(2) + "x", ltvCac >= 3 ? "good" : "bad"],
-          ["CAC Payback", payback.toFixed(1) + " months", payback <= 12 ? "good" : "neutral"]
-        ];
-        
-    }
-    function render() {
-      const v = {};
-      KEYS.forEach(k => { v[k] = parseFloat(document.getElementById(k).value) || 0; });
-      const rows = compute(v);
-      document.getElementById('results').innerHTML = rows.map(([lbl, val, cls]) =>
-        `<div class="kpi"><div class="lbl">${lbl}</div><div class="val ${cls}">${val}</div></div>`
-      ).join('');
-    }
-    KEYS.forEach(k => document.getElementById(k).addEventListener('input', render));
-    render();
-  </script>
+      <div class="panel" id="calc-results"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>More Financial Models</h2>
+        <span>Zero sign-up · Browser-native</span>
+      </div>
+      <div class="dir-grid"><a class="dir-card" href="airbnb-roi-calculator.html"><div><div class="dir-cat">Real Estate</div><h3>Airbnb & STR</h3><p>Estimate annual booking revenue, turnover cleaning drag, RevPAR, and Cash-on-Cash return before signing a lease or purchase.</p></div><span class="dir-go">Open model &rarr;</span></a><a class="dir-card" href="freelancer-tax-calculator.html"><div><div class="dir-cat">Freelance</div><h3>Freelancer Tax</h3><p>Split gross freelance revenue into deductible expenses, quarterly tax reserves, emergency buffers, and safe monthly owner pay.</p></div><span class="dir-go">Open model &rarr;</span></a><a class="dir-card" href="rental-property-roi-calculator.html"><div><div class="dir-cat">Real Estate</div><h3>Rental ROI</h3><p>Stress-test residential rental deals with net operating income, Cap Rate, 1% rule screening, and Cash-on-Cash yield.</p></div><span class="dir-go">Open model &rarr;</span></a><a class="dir-card" href="ecommerce-roas-calculator.html"><div><div class="dir-cat">E-Commerce</div><h3>E-Com ROAS</h3><p>Calculate true contribution margin per order, break-even ROAS, maximum allowable CPA, and net monthly profit after ad spend.</p></div><span class="dir-go">Open model &rarr;</span></a></div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>&copy; 2027 SmartCalculators &bull; 100% browser-based, zero tracking.</span>
+    <a href="./">&larr; All 8 Calculators</a>
+  </footer>
+
+  <script src="engine.js"></script>
+  <script>mountCalculator("saas-runway-calculator");</script>
 </body>
 </html>
